@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Di Sản Văn Hóa Ninh Bình – 10 Địa Điểm Du Lịch Tiêu Biểu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  
+  <!-- Thanh điều hướng cố định -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
+        <div>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+        </div>
+      </a>
+
+      <!-- Menu trên máy tính -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+        <div class="relative group">
+          <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
+            10 Địa danh Văn hóa
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
+            <ul class="max-h-96 overflow-y-auto divide-y divide-stone-100">
+              <li><a href="bai-viet/co-do-hoa-lu.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">01. Cố đô Hoa Lư</a></li>
+<li><a href="bai-viet/quan-the-danh-thang-trang-an.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">02. Quần thể danh thắng Tràng An</a></li>
+<li><a href="bai-viet/chua-bai-dinh.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">03. Quần thể Chùa Bái Đính</a></li>
+<li><a href="bai-viet/nha-tho-da-phat-diem.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">04. Nhà thờ đá Phát Diệm</a></li>
+<li><a href="bai-viet/chua-bich-dong.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">05. Chùa Bích Động</a></li>
+<li><a href="bai-viet/dong-am-tien.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">06. Chùa và Động Am Tiên</a></li>
+<li><a href="bai-viet/den-thai-vi.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">07. Đền Thái Vi</a></li>
+<li><a href="bai-viet/den-thanh-nguyen.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">08. Đền Thánh Nguyễn</a></li>
+<li><a href="bai-viet/chua-non-nuoc-nui-duc-thuy.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">09. Chùa Non Nước & Núi Dục Thúy</a></li>
+<li><a href="bai-viet/den-dau-den-quan-chao.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">10. Đền Dâu & Đền Quán Cháo</a></li>
+
+            </ul>
+          </div>
+        </div>
+        <a href="index.html#huong-dan-anh" class="text-sm font-medium text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full hover:bg-amber-100 transition">
+          Hướng dẫn chèn ảnh
+        </a>
+      </nav>
+
+      <!-- Nút mở menu trên điện thoại -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ngăn kéo Menu trên điện thoại -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
+        <a href="index.html#huong-dan-anh" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Hướng dẫn đẩy ảnh chụp của bạn</a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách 10 bài viết</p>
+        <ul class="max-h-64 overflow-y-auto space-y-0.5">
+          <li><a href="bai-viet/co-do-hoa-lu.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">01. Cố đô Hoa Lư</a></li>
+<li><a href="bai-viet/quan-the-danh-thang-trang-an.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">02. Quần thể danh thắng Tràng An</a></li>
+<li><a href="bai-viet/chua-bai-dinh.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">03. Quần thể Chùa Bái Đính</a></li>
+<li><a href="bai-viet/nha-tho-da-phat-diem.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">04. Nhà thờ đá Phát Diệm</a></li>
+<li><a href="bai-viet/chua-bich-dong.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">05. Chùa Bích Động</a></li>
+<li><a href="bai-viet/dong-am-tien.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">06. Chùa và Động Am Tiên</a></li>
+<li><a href="bai-viet/den-thai-vi.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">07. Đền Thái Vi</a></li>
+<li><a href="bai-viet/den-thanh-nguyen.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">08. Đền Thánh Nguyễn</a></li>
+<li><a href="bai-viet/chua-non-nuoc-nui-duc-thuy.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">09. Chùa Non Nước & Núi Dục Thúy</a></li>
+<li><a href="bai-viet/den-dau-den-quan-chao.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">10. Đền Dâu & Đền Quán Cháo</a></li>
+
+        </ul>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Banner Trang chủ (Có hỗ trợ ảnh bìa tùy chọn của bạn) -->
+  <section class="relative bg-emerald-950 text-white overflow-hidden">
+    <img src="images/banner-ninh-binh.jpg"
+         alt="Toàn cảnh non nước Ninh Bình"
+         class="absolute inset-0 w-full h-full object-cover opacity-35"
+         onerror="this.style.display='none'">
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
+          Cẩm nang Du lịch Văn hóa & Di sản
+        </span>
+        <h1 class="font-serif-display text-3xl sm:text-5xl font-bold leading-tight mb-4">
+          10 Địa Điểm Du Lịch Văn Hóa Đẹp Nhất Tỉnh Ninh Bình
+        </h1>
+        <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-6">
+          Khám phá chiều sâu lịch sử vùng đất Cố đô Hoa Lư, kiến trúc tôn giáo đặc sắc và những danh thắng được UNESCO vinh danh. Mỗi địa danh được thiết kế thành một trang bài viết riêng biệt.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#danh-sach-bai-viet" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-2.5 rounded-xl shadow transition text-sm">
+            Khám phá 10 địa danh
+          </a>
+          <a href="#huong-dan-anh" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-medium px-5 py-2.5 rounded-xl transition text-sm">
+            Xem hướng dẫn chèn ảnh chụp
+          </a>
+        </div>
+        <p class="mt-5 text-xs text-emerald-200/90">
+          * Mẹo ảnh bìa Trang chủ: Nếu muốn thay ảnh nền banner này, hãy đặt ảnh của bạn vào <code class="bg-black/30 px-1.5 py-0.5 rounded text-amber-300">images/banner-ninh-binh.jpg</code>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Khu vực Tìm kiếm & Lọc danh mục -->
+  <main id="danh-sach-bai-viet" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-emerald-950">Danh Mục 10 Bài Viết Chuyên Sâu</h2>
+        <p class="text-sm text-stone-600 mt-1">Bấm vào từng thẻ để mở trang bài viết riêng biệt của địa danh đó.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="search-input" type="text" placeholder="Tìm tên địa danh (VD: Hoa Lư, Tràng An...)"
+               class="w-full md:w-72 px-4 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-emerald-700">
+        <button id="toggle-photo-guide" type="button" title="Ẩn/hiện nhãn tên file ảnh trên thẻ"
+                class="shrink-0 px-3 py-2 text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 rounded-xl hover:bg-amber-200 transition">
+          Nhãn ảnh
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh lọc chủ đề (trượt ngang mượt trên điện thoại) -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+      <button data-filter="all" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-emerald-900 text-white border-emerald-900 transition">Tất cả (10)</button>
+      <button data-filter="lich-su" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Lịch sử Vương triều</button>
+      <button data-filter="di-san" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Di sản & Thi ca</button>
+      <button data-filter="tam-linh" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Kiến trúc Tâm linh</button>
+      <button data-filter="tin-nguong" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Tín ngưỡng Dân gian</button>
+    </div>
+
+    <!-- Lưới 10 bài viết -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="lich-su"
+               data-title="Cố đô Hoa Lư Kinh đô đầu tiên của nhà nước phong kiến tập quyền Việt Nam (968–1010)"
+               data-summary="Gắn liền với ba triều đại Đinh, Tiền Lê và khởi đầu nhà Lý; nổi bật với Đền vua Đinh, Đền vua Lê và Long sàng đá nguyên khối thế kỷ XVII.">
+        <a href="bai-viet/co-do-hoa-lu.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/01-co-do-hoa-lu.jpg"
+               alt="Cố đô Hoa Lư"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '01-co-do-hoa-lu.jpg', 'Ảnh toàn cảnh cổng tam quan Cố đô Hoa Lư hoặc sân rồng Đền vua Đinh Tiên Hoàng, núi Mã Yên', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            01 • Lịch sử Vương triều
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/01-co-do-hoa-lu.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Xã Trường Yên, Hoa Lư, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/co-do-hoa-lu.html" class="hover:text-emerald-800 transition">Cố đô Hoa Lư</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Gắn liền với ba triều đại Đinh, Tiền Lê và khởi đầu nhà Lý; nổi bật với Đền vua Đinh, Đền vua Lê và Long sàng đá nguyên khối thế kỷ XVII.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/co-do-hoa-lu.html</span>
+            <a href="bai-viet/co-do-hoa-lu.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="di-san"
+               data-title="Quần thể danh thắng Tràng An Di sản Văn hóa và Thiên nhiên Thế giới hỗn hợp đầu tiên của Đông Nam Á"
+               data-summary="Kỳ quan hang động karst xuyên thủy kết hợp di chỉ khảo cổ người tiền sử hơn 30.000 năm và hệ thống đền phủ linh thiêng thời Đinh – Trần.">
+        <a href="bai-viet/quan-the-danh-thang-trang-an.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/02-trang-an.jpg"
+               alt="Quần thể danh thắng Tràng An"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '02-trang-an.jpg', 'Ảnh thuyền nan chèo trên dòng sông Sào Khê xanh biếc giữa núi đá vôi Tràng An hoặc Đền Trình / Phủ Khống', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            02 • Di sản Thế giới
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/02-trang-an.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Vùng lõi rộng 6.172 ha thuộc Hoa Lư và lân cận, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/quan-the-danh-thang-trang-an.html" class="hover:text-emerald-800 transition">Quần thể danh thắng Tràng An</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Kỳ quan hang động karst xuyên thủy kết hợp di chỉ khảo cổ người tiền sử hơn 30.000 năm và hệ thống đền phủ linh thiêng thời Đinh – Trần.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/quan-the-danh-thang-trang-an.html</span>
+            <a href="bai-viet/quan-the-danh-thang-trang-an.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="tam-linh"
+               data-title="Quần thể Chùa Bái Đính Trung tâm Phật giáo lớn bậc nhất Việt Nam và những kỷ lục châu Á"
+               data-summary="Sự kết nối giữa ngôi chùa cổ gần 1.000 năm gắn với Thiền sư Nguyễn Minh Không và quần thể chùa mới quy mô hoành tráng.">
+        <a href="bai-viet/chua-bai-dinh.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/03-chua-bai-dinh.jpg"
+               alt="Quần thể Chùa Bái Đính"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '03-chua-bai-dinh.jpg', 'Ảnh toàn cảnh Bảo tháp 13 tầng Chùa Bái Đính, Điện Tam Thế hoặc Hành lang La Hán lúc hoàng hôn', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            03 • Kiến trúc Tâm linh
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/03-chua-bai-dinh.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Xã Gia Sinh, Gia Viễn (phía Bắc quần thể Tràng An), Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/chua-bai-dinh.html" class="hover:text-emerald-800 transition">Quần thể Chùa Bái Đính</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Sự kết nối giữa ngôi chùa cổ gần 1.000 năm gắn với Thiền sư Nguyễn Minh Không và quần thể chùa mới quy mô hoành tráng.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/chua-bai-dinh.html</span>
+            <a href="bai-viet/chua-bai-dinh.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="tam-linh"
+               data-title="Nhà thờ đá Phát Diệm Kiệt tác giao thoa kiến trúc Công giáo và đình chùa truyền thống Việt Nam"
+               data-summary="Quần thể thánh đường xây dựng hoàn toàn bằng đá xanh và gỗ lim cuối thế kỷ XIX dưới sự chủ trì của Linh mục Phêrô Trần Lục.">
+        <a href="bai-viet/nha-tho-da-phat-diem.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/04-nha-tho-phat-diem.jpg"
+               alt="Nhà thờ đá Phát Diệm"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '04-nha-tho-phat-diem.jpg', 'Ảnh mặt tiền Phương Đình bằng đá xanh và hồ nước phía trước Nhà thờ đá Phát Diệm', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            04 • Kiến trúc Tâm linh
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/04-nha-tho-phat-diem.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Thị trấn Phát Diệm, huyện Kim Sơn, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/nha-tho-da-phat-diem.html" class="hover:text-emerald-800 transition">Nhà thờ đá Phát Diệm</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Quần thể thánh đường xây dựng hoàn toàn bằng đá xanh và gỗ lim cuối thế kỷ XIX dưới sự chủ trì của Linh mục Phêrô Trần Lục.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/nha-tho-da-phat-diem.html</span>
+            <a href="bai-viet/nha-tho-da-phat-diem.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="tam-linh"
+               data-title="Chùa Bích Động 'Nam thiên đệ nhị động' với kiến trúc ba cấp 'Chùa trong động' độc đáo"
+               data-summary="Ngôi chùa cổ thời Hậu Lê nương theo sườn núi Ngũ Nhạc Sơn gồm Chùa Hạ, Chùa Trung và Chùa Thượng tạo nên cảnh sắc thanh tịnh.">
+        <a href="bai-viet/chua-bich-dong.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/05-chua-bich-dong.jpg"
+               alt="Chùa Bích Động"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '05-chua-bich-dong.jpg', 'Ảnh cổng Tam quan Chùa Bích Động cổ kính bắc qua đầm sen nép mình bên vách núi đá vôi', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            05 • Kiến trúc Tâm linh
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/05-chua-bich-dong.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Khu vực Tam Cốc – Bích Động, Hoa Lư, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/chua-bich-dong.html" class="hover:text-emerald-800 transition">Chùa Bích Động</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Ngôi chùa cổ thời Hậu Lê nương theo sườn núi Ngũ Nhạc Sơn gồm Chùa Hạ, Chùa Trung và Chùa Thượng tạo nên cảnh sắc thanh tịnh.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/chua-bich-dong.html</span>
+            <a href="bai-viet/chua-bich-dong.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="lich-su"
+               data-title="Chùa và Động Am Tiên 'Tuyệt Tình Cốc' trầm mặc gắn với Thái hậu Dương Vân Nga"
+               data-summary="Thung lũng ngập nước biệt lập giữa bốn bề vách núi dựng đứng, từng là pháp trường thời Đinh và nơi tu hành cuối đời của Thái hậu Dương Vân Nga.">
+        <a href="bai-viet/dong-am-tien.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/06-dong-am-tien.jpg"
+               alt="Chùa và Động Am Tiên"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '06-dong-am-tien.jpg', 'Ảnh thung lũng hồ nước xanh ngọc bích Ao Giải bao quanh bởi vách núi đá dựng đứng ở Động Am Tiên', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            06 • Lịch sử Vương triều
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/06-dong-am-tien.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Cách cửa Đông đền vua Đinh khoảng 400 m, Hoa Lư, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/dong-am-tien.html" class="hover:text-emerald-800 transition">Chùa và Động Am Tiên</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Thung lũng ngập nước biệt lập giữa bốn bề vách núi dựng đứng, từng là pháp trường thời Đinh và nơi tu hành cuối đời của Thái hậu Dương Vân Nga.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/dong-am-tien.html</span>
+            <a href="bai-viet/dong-am-tien.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="lich-su"
+               data-title="Đền Thái Vi Dấu ấn Hành cung Vũ Lâm và hào khí Đông A triều đại nhà Trần"
+               data-summary="Căn cứ kháng chiến chống quân Nguyên – Mông thế kỷ XIII, nơi vua Trần Thái Tông lập am tu hành; nổi bật với kiến trúc cột đá chạm khắc tinh xảo.">
+        <a href="bai-viet/den-thai-vi.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/07-den-thai-vi.jpg"
+               alt="Đền Thái Vi"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '07-den-thai-vi.jpg', 'Ảnh kiến trúc mái đao cổ kính, giếng Ngọc hoặc các cột đá chạm khắc rồng phượng tại Đền Thái Vi', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            07 • Lịch sử Vương triều
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/07-den-thai-vi.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Thôn Văn Lâm, khu vực Tam Cốc, Hoa Lư, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/den-thai-vi.html" class="hover:text-emerald-800 transition">Đền Thái Vi</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Căn cứ kháng chiến chống quân Nguyên – Mông thế kỷ XIII, nơi vua Trần Thái Tông lập am tu hành; nổi bật với kiến trúc cột đá chạm khắc tinh xảo.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/den-thai-vi.html</span>
+            <a href="bai-viet/den-thai-vi.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="tin-nguong"
+               data-title="Đền Thánh Nguyễn Tôn vinh Lý Quốc Sư – ông tổ nghề đúc đồng Việt Nam"
+               data-summary="Ngôi đền cổ dựng trên nền chùa Viên Quang thời Lý, thờ Thiền sư Nguyễn Minh Không với kiến trúc 'tiền nhất hậu công' đặc sắc.">
+        <a href="bai-viet/den-thanh-nguyen.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/08-den-thanh-nguyen.jpg"
+               alt="Đền Thánh Nguyễn"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '08-den-thanh-nguyen.jpg', 'Ảnh cổng nghi môn, Vọng Lâu cổ kính hoặc không gian kiến trúc gỗ lim Đền Thánh Nguyễn (Gia Viễn)', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            08 • Tín ngưỡng Dân gian
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/08-den-thanh-nguyen.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Làng Điềm Xá, xã Gia Thắng và Gia Tiến, huyện Gia Viễn, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/den-thanh-nguyen.html" class="hover:text-emerald-800 transition">Đền Thánh Nguyễn</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Ngôi đền cổ dựng trên nền chùa Viên Quang thời Lý, thờ Thiền sư Nguyễn Minh Không với kiến trúc 'tiền nhất hậu công' đặc sắc.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/den-thanh-nguyen.html</span>
+            <a href="bai-viet/den-thanh-nguyen.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="di-san"
+               data-title="Chùa Non Nước & Núi Dục Thúy 'Bảo tàng thơ ca ngoài trời' với hơn 40 bài thơ khắc đá của các danh nhân"
+               data-summary="Ngọn núi thiêng án ngữ ngã ba sông Đáy – sông Vân, lưu giữ bút tích thơ văn của Trương Hán Siêu, Nguyễn Trãi, Lê Thánh Tông trên vách đá.">
+        <a href="bai-viet/chua-non-nuoc-nui-duc-thuy.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/09-nui-non-nuoc.jpg"
+               alt="Chùa Non Nước & Núi Dục Thúy"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '09-nui-non-nuoc.jpg', 'Ảnh ngọn núi Dục Thúy (Núi Non Nước) soi bóng bên ngã ba sông Đáy – sông Vân hoặc Chùa Non Nước dưới chân núi', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            09 • Danh thắng & Thi ca
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/09-nui-non-nuoc.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Ngã ba sông Đáy và sông Vân, trung tâm tỉnh Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/chua-non-nuoc-nui-duc-thuy.html" class="hover:text-emerald-800 transition">Chùa Non Nước & Núi Dục Thúy</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Ngọn núi thiêng án ngữ ngã ba sông Đáy – sông Vân, lưu giữ bút tích thơ văn của Trương Hán Siêu, Nguyễn Trãi, Lê Thánh Tông trên vách đá.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/chua-non-nuoc-nui-duc-thuy.html</span>
+            <a href="bai-viet/chua-non-nuoc-nui-duc-thuy.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="article-card bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col"
+               data-category="tin-nguong"
+               data-title="Đền Dâu & Đền Quán Cháo Điểm sáng tín ngưỡng thờ Mẫu Tam Phủ và huyền tích hào khí Tây Sơn"
+               data-summary="Hai ngôi đền linh thiêng thờ Thánh Mẫu Liễu Hạnh dưới chân dãy Tam Điệp, gắn với sự tích dâng cháo thuốc giúp quân vua Quang Trung năm 1789.">
+        <a href="bai-viet/den-dau-den-quan-chao.html" class="block relative aspect-[16/10] bg-stone-100 overflow-hidden group">
+          <img src="images/10-den-dau-quan-chao.jpg"
+               alt="Đền Dâu & Đền Quán Cháo"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+               onerror="handleMissingImage(this, '10-den-dau-quan-chao.jpg', 'Ảnh cổng tam quan Đền Dâu hoặc không gian kiến trúc thờ Mẫu truyền thống tại Đền Quán Cháo (Tam Điệp)', false)">
+          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+            10 • Tín ngưỡng Dân gian
+          </span>
+          <span class="photo-caption-helper absolute bottom-2 right-2 bg-amber-100/95 text-amber-950 border border-amber-300 text-[11px] font-mono px-2 py-0.5 rounded shadow">
+            Ảnh: images/10-den-dau-quan-chao.jpg
+          </span>
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-xs text-amber-800 font-medium mb-1">Phường Nam Sơn và phường Tây Sơn, Tam Điệp, Ninh Bình</p>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+            <a href="bai-viet/den-dau-den-quan-chao.html" class="hover:text-emerald-800 transition">Đền Dâu & Đền Quán Cháo</a>
+          </h3>
+          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">Hai ngôi đền linh thiêng thờ Thánh Mẫu Liễu Hạnh dưới chân dãy Tam Điệp, gắn với sự tích dâng cháo thuốc giúp quân vua Quang Trung năm 1789.</p>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-500 font-mono">bai-viet/den-dau-den-quan-chao.html</span>
+            <a href="bai-viet/den-dau-den-quan-chao.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+              Đọc bài viết
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+    </div>
+
+    <div id="empty-result" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200 mt-4">
+      <p class="text-stone-600 font-medium">Không tìm thấy địa danh phù hợp với từ khóa của bạn.</p>
+    </div>
+
+    <!-- Bảng hướng dẫn chi tiết cách đẩy ảnh chụp của người dùng -->
+    <section id="huong-dan-anh" class="mt-16 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Hướng dẫn quản trị nội dung</span>
+          <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-1">Bảng Quy Ước Đặt Tên Ảnh Chụp Cho Từng Bài Viết</h2>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">
+          Thư mục chứa ảnh: images/
+        </span>
+      </div>
+
+      <div class="mt-4 text-sm text-stone-700 space-y-2 leading-relaxed">
+        <p><strong>Cách 1 (Chép trực tiếp vào thư mục dự án / GitHub):</strong> Bạn chỉ cần lấy ảnh chụp của mình, đổi tên đúng theo cột <strong>"Tên tệp ảnh quy định"</strong> bên dưới và chép vào thư mục <code class="bg-stone-100 px-1.5 py-0.5 rounded font-mono text-amber-800">images/</code>. Website sẽ tự động hiển thị ảnh trên cả Trang chủ lẫn Trang bài viết con.</p>
+        <p><strong>Cách 2 (Xem thử nhanh trên trình duyệt):</strong> Trong mỗi trang bài viết con đều tích hợp sẵn nút <strong>"Chọn ảnh từ máy tính/điện thoại để xem thử"</strong> giúp bạn xem trước bố cục ảnh chụp của mình ngay lập tức.</p>
+      </div>
+
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emerald-950 text-white text-xs uppercase tracking-wider">
+              <th class="px-4 py-3 rounded-tl-lg">STT</th>
+              <th class="px-4 py-3">Địa danh</th>
+              <th class="px-4 py-3">Tệp HTML bài viết</th>
+              <th class="px-4 py-3">Tên tệp ảnh quy định</th>
+              <th class="px-4 py-3 rounded-tr-lg">Gợi ý góc chụp phù hợp</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">01</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/co-do-hoa-lu.html" class="hover:underline text-emerald-900">Cố đô Hoa Lư</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/co-do-hoa-lu.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/01-co-do-hoa-lu.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh toàn cảnh cổng tam quan Cố đô Hoa Lư hoặc sân rồng Đền vua Đinh Tiên Hoàng, núi Mã Yên</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">02</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/quan-the-danh-thang-trang-an.html" class="hover:underline text-emerald-900">Quần thể danh thắng Tràng An</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/quan-the-danh-thang-trang-an.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/02-trang-an.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh thuyền nan chèo trên dòng sông Sào Khê xanh biếc giữa núi đá vôi Tràng An hoặc Đền Trình / Phủ Khống</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">03</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/chua-bai-dinh.html" class="hover:underline text-emerald-900">Quần thể Chùa Bái Đính</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/chua-bai-dinh.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/03-chua-bai-dinh.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh toàn cảnh Bảo tháp 13 tầng Chùa Bái Đính, Điện Tam Thế hoặc Hành lang La Hán lúc hoàng hôn</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">04</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/nha-tho-da-phat-diem.html" class="hover:underline text-emerald-900">Nhà thờ đá Phát Diệm</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/nha-tho-da-phat-diem.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/04-nha-tho-phat-diem.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh mặt tiền Phương Đình bằng đá xanh và hồ nước phía trước Nhà thờ đá Phát Diệm</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">05</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/chua-bich-dong.html" class="hover:underline text-emerald-900">Chùa Bích Động</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/chua-bich-dong.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/05-chua-bich-dong.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh cổng Tam quan Chùa Bích Động cổ kính bắc qua đầm sen nép mình bên vách núi đá vôi</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">06</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/dong-am-tien.html" class="hover:underline text-emerald-900">Chùa và Động Am Tiên</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/dong-am-tien.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/06-dong-am-tien.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh thung lũng hồ nước xanh ngọc bích Ao Giải bao quanh bởi vách núi đá dựng đứng ở Động Am Tiên</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">07</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/den-thai-vi.html" class="hover:underline text-emerald-900">Đền Thái Vi</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/den-thai-vi.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/07-den-thai-vi.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh kiến trúc mái đao cổ kính, giếng Ngọc hoặc các cột đá chạm khắc rồng phượng tại Đền Thái Vi</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">08</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/den-thanh-nguyen.html" class="hover:underline text-emerald-900">Đền Thánh Nguyễn</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/den-thanh-nguyen.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/08-den-thanh-nguyen.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh cổng nghi môn, Vọng Lâu cổ kính hoặc không gian kiến trúc gỗ lim Đền Thánh Nguyễn (Gia Viễn)</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">09</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/chua-non-nuoc-nui-duc-thuy.html" class="hover:underline text-emerald-900">Chùa Non Nước & Núi Dục Thúy</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/chua-non-nuoc-nui-duc-thuy.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/09-nui-non-nuoc.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh ngọn núi Dục Thúy (Núi Non Nước) soi bóng bên ngã ba sông Đáy – sông Vân hoặc Chùa Non Nước dưới chân núi</td>
+      </tr>
+    
+      <tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 text-sm font-bold text-emerald-900 border-b border-stone-200">10</td>
+        <td class="px-4 py-3 text-sm font-semibold text-stone-900 border-b border-stone-200">
+          <a href="bai-viet/den-dau-den-quan-chao.html" class="hover:underline text-emerald-900">Đền Dâu & Đền Quán Cháo</a>
+        </td>
+        <td class="px-4 py-3 text-xs font-mono text-stone-600 border-b border-stone-200">bai-viet/den-dau-den-quan-chao.html</td>
+        <td class="px-4 py-3 text-xs font-mono font-bold text-amber-800 border-b border-stone-200">images/10-den-dau-quan-chao.jpg</td>
+        <td class="px-4 py-3 text-xs text-stone-600 border-b border-stone-200">Ảnh cổng tam quan Đền Dâu hoặc không gian kiến trúc thờ Mẫu truyền thống tại Đền Quán Cháo (Tam Điệp)</td>
+      </tr>
+    
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
+        <p class="text-sm text-stone-400 leading-relaxed">
+          Chuyên trang giới thiệu 10 địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Cấu trúc thư mục ảnh</h4>
+        <p class="text-sm text-stone-400 leading-relaxed">
+          Chép ảnh chụp của bạn vào thư mục <code class="text-amber-300 bg-emerald-900 px-1.5 py-0.5 rounded">images/</code> theo đúng tên tệp được chú thích trên từng khung bài viết.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng nhanh</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
+          <li><a href="index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh sách 10 địa danh</a></li>
+          <li><a href="index.html#huong-dan-anh" class="hover:text-white transition">Bảng quy ước tên tệp ảnh</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      Thiết kế chuẩn đa trang HTML5 / CSS3 / JS — Tương thích trình duyệt máy tính & điện thoại.
+    </div>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
